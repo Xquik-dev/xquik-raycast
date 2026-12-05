@@ -448,6 +448,6 @@
     "publish": "npx @raycast/api@latest publish"
   },
   "overrides": {
-    "minimatch@^10": "11.0.9"
+    "minimatch@^10": "11.0.10"
   }
 }
