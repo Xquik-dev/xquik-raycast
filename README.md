@@ -108,7 +108,7 @@ Set the letter as the command's alias in Raycast's settings to put it first.
 Set `Search Posts` as a fallback command to search what you typed.
 
 `Search Posts` & `Search Users` list your recent searches.
-Press ⌘ ⇧ S on a search to save it as a Quicklink.
+Press `⌘ ⇧ S` on a search to save it as a Quicklink.
 The Quicklink runs straight from root search.
 
 ## Raycast AI
