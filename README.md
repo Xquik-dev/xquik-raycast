@@ -3,10 +3,11 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Raycast extension calls the Xquik API.
+This Raycast extension calls the Xquik X (Twitter) data API.
 
 Use this Raycast X (Twitter) extension by Xquik to search tweets, profiles & trends.
 `Search Posts` takes X (Twitter) search operators and finds public tweets of any date.
+Pay-as-you-go reads cost $0.00015 per result.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -33,8 +34,8 @@ npm install && npm run dev
 
 ## Set up your Xquik API key
 
-1. Sign up at [xquik.com](https://xquik.com) with your email. You need no password.
-2. Add credits or choose a plan in your Xquik dashboard.
+1. Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup) with your email. You need no password.
+2. Add credits or choose a plan on [billing](https://dashboard.xquik.com/en/billing).
 3. Open [API Keys](https://dashboard.xquik.com/en/api-keys) & create a key. Copy it right away.
 4. Open any Xquik command & paste the key into **Xquik API Key**.
 
@@ -125,12 +126,19 @@ Raycast asks you to confirm before a tool creates or deletes a monitor.
 Xquik uses pay-as-you-go X (Twitter) API pricing with no monthly subscription needed.
 
 - Posts, profiles & replies cost 1 credit each.
-- A pay-as-you-go credit costs $0.00015.
-- [Monthly plans](https://xquik.com) cost up to 20% less.
+- A pay-as-you-go credit costs $0.00015, with a $10 minimum top-up.
+- [Monthly plans](https://docs.xquik.com/guides/billing) start at $20 and cost up to 20% less.
 - A trends list costs 1 credit.
 - An active monitor costs 30 credits an hour, events included.
 
 You pay only for the rows you get.
+
+## Accountless access & remote MCP
+
+Need accountless REST access in scripts or agents?
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup, at $0.00015 per result.
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+For MCP clients, connect `https://xquik.com/mcp` per the [MCP guide](https://docs.xquik.com/mcp/overview).
 
 ## Limits
 
@@ -156,7 +164,7 @@ This Raycast extension calls Xquik's REST API, not the official X (Twitter) API.
 
 ## Support
 
-Email support@xquik.com or read the docs at [docs.xquik.com](https://docs.xquik.com).
+Email support@xquik.com or read the docs at [docs.xquik.com](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt).
 
 ## More Xquik tools
 
@@ -169,5 +177,6 @@ Email support@xquik.com or read the docs at [docs.xquik.com](https://docs.xquik.
 - X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
 - X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp) & [VS Code](https://github.com/Xquik-dev/xquik-vscode).
 - [Xquik X (Twitter) API & scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
