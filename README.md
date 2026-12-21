@@ -147,7 +147,7 @@ You can search old tweets & public X (Twitter) posts from any year.
 ### Do I need an X (Twitter) developer account?
 
 No. Public reads need only an Xquik API key.
-Posting, replying & other X (Twitter) write actions need a connected account.
+Posting, replying & private reads such as bookmarks need a connected X (Twitter) account.
 
 ### Is this the official X (Twitter) API?
 
