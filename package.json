@@ -25,7 +25,10 @@
     "monitors",
     "raycast twitter",
     "tweet search",
-    "twitter search operators"
+    "twitter search operators",
+    "x data api",
+    "twitter data api",
+    "mcp"
   ],
   "license": "MIT",
   "preferences": [
