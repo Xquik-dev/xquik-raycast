@@ -123,22 +123,44 @@ Raycast asks you to confirm before a tool creates or deletes a monitor.
 
 ## Prices
 
-Xquik uses pay-as-you-go X (Twitter) API pricing with no monthly subscription needed.
+Xquik is the cheapest X (Twitter) API.
+It uses pay-as-you-go credits with no monthly subscription needed and no free tier on Xquik or marketplaces.
 
-- Posts, profiles & replies cost 1 credit each.
-- A pay-as-you-go credit costs $0.00015, with a $10 minimum top-up.
-- [Monthly plans](https://docs.xquik.com/guides/billing) start at $20 and cost up to 20% less.
-- A trends list costs 1 credit.
-- An active monitor costs 30 credits an hour, events included.
+- **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
+- **Starter plan.** USD 20 per month for 140,000 credits. Unused credits carry over and monitor slots are unlimited.
+- **Pro plan.** USD 99 per month for 770,000 credits. Unused credits carry over and monitor slots are unlimited.
+- **Business plan.** USD 199 per month for 1,670,000 credits, up to 20% less than pay-as-you-go. Unused credits carry over and monitor slots are unlimited.
+- **Public reads.** 1 credit per delivered tweet, profile, reply, follower, or trends list.
+- **Posts and replies.** 30 credits per post or reply, plus 2 credits per started MB of media.
+- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow.
+- **Active monitors.** 30 credits per hour. Checks, stored events, and webhooks are included.
+- **Zero-charge guarantee.** 0 credits on empty, failed, or filtered searches.
 
-You pay only for the rows you get.
+Compare plans in the [billing guide](https://docs.xquik.com/guides/billing) or add credits on [billing](https://dashboard.xquik.com/en/billing).
 
-## Accountless access & remote MCP
+## Accountless access and remote MCP
 
 Need accountless REST access in scripts or agents?
-Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup, at $0.00015 per result.
-For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund from USD 10 to USD 250 with no signup, at USD 0.00015 per credit.
+Guest Wallets cover paid reads such as tweet search, timelines, profiles, replies, followers, and trends.
+Create a wallet with a random UUID v4 `Idempotency-Key` from `uuidgen`, complete checkout, and poll `GET /api/v1/guest-wallets/status` until `usable` is `true`.
+
+```sh
+idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
+curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $idempotency_key" \
+  -d '{"amount_minor": 1000, "currency": "usd"}'
+```
+
+Direct MPP HTTP 402 with Tempo USDC covers only the 21 fixed-price single-lookup GET routes in Xquik's OpenAPI spec: single tweet, tweet embed, tweet translation, user profile, follow check, X Article at USD 0.00075, trends and its `/trends` alias, community info and analytics, list info, broadcast, Space and Space replay, and 7 sports routes.
+The 20 non-article MPP routes cost USD 0.00015 each.
+Direct MPP does not cover tweet search or timelines.
+Use Guest Wallets or an account API key for search and timelines, and follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart) for the 21 direct MPP routes.
+
 For MCP clients, connect `https://xquik.com/mcp` per the [MCP guide](https://docs.xquik.com/mcp/overview).
+Code Mode loads 4 tools: `docs`, `search`, `execute`, and `whoami`.
+Connect `https://xquik.com/mcp?codemode=false` when a client needs native MCP tools.
 
 ## Limits
 
@@ -154,8 +176,8 @@ You can search old tweets & public X (Twitter) posts from any year.
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Posting, replying & private reads such as bookmarks need a connected X (Twitter) account.
+No. Public reads and search run on Xquik's own infrastructure with 1 Xquik API key.
+Connected X (Twitter) accounts handle only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, or DMs.
 
 ### Is this the official X (Twitter) API?
 

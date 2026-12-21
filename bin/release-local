@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+dry_run=false
+for arg in "$@"; do
+	case $arg in
+		--dry-run) dry_run=true ;;
+		*)
+			printf 'Unknown option: %s. Run bin/release-local or bin/release-local --dry-run.\n' "$arg" >&2
+			exit 2
+			;;
+	esac
+done
+
+stop() {
+	printf 'Release stopped: %s\n' "$1" >&2
+	exit 1
+}
+
+[[ -z "$(git status --porcelain)" ]] || stop "commit or remove local changes first."
+
+if [[ "$dry_run" == false ]]; then
+	[[ "$(git symbolic-ref --quiet --short HEAD || true)" == "main" ]] || stop "switch to main first."
+	git fetch --quiet origin main
+	[[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] ||
+		stop "pull or push until main matches origin/main."
+fi
+
+bash bin/check-local --no-status
+
+if [[ "$dry_run" == true ]]; then
+	printf 'Dry run finished. Nothing was published to the Raycast Store.\n'
+	exit 0
+fi
+
+npm run publish
