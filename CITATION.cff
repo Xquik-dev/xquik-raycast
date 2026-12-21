@@ -3,9 +3,10 @@ message: If you use Xquik Raycast Twitter extension, cite it using this metadata
 title: Xquik Raycast X (Twitter) Extension
 type: software
 abstract: >-
-  Raycast X (Twitter) extension & X (Twitter) data API client for Xquik. Run
-  tweet search with Twitter search operators and read profiles, replies, trends
-  & monitors from Raycast.
+  Raycast X (Twitter) extension & X (Twitter) data API client for Xquik from
+  $0.00015 per result. Run tweet search for posts and tweets with Twitter
+  search operators and read profiles, replies, trends & monitors from Raycast.
+  Not affiliated with X Corp.
 authors:
   - name: Xquik
     website: https://xquik.com
