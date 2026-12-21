@@ -1,6 +1,7 @@
 # Raycast X (Twitter) Extension to Search Tweets by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This Raycast extension calls the Xquik API.
 
@@ -30,11 +31,11 @@ cd xquik-raycast
 npm install && npm run dev
 ```
 
-## Set up
+## Set up your Xquik API key
 
 1. Sign up at [xquik.com](https://xquik.com) with your email. You need no password.
 2. Add credits or choose a plan in your Xquik dashboard.
-3. Open [API Keys](https://dashboard.xquik.com/en/account?tab=api-keys) & create a key. Copy it right away.
+3. Open [API Keys](https://dashboard.xquik.com/en/api-keys) & create a key. Copy it right away.
 4. Open any Xquik command & paste the key into **Xquik API Key**.
 
 Raycast keeps the key in its encrypted local store.
@@ -48,6 +49,7 @@ Open `Search Posts`, type a query like this one & press Enter.
 "twitter api" min_faves:10 since:2026-10-01
 ```
 
+Search tweets by date with `since:` & `until:` to find old tweets.
 Next, read the [command list](#commands), the [X (Twitter) search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) or the [credit prices](#prices).
 
 <!-- trust:start -->
@@ -67,7 +69,7 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 ## Commands
 
 - `Search Posts` finds public tweets of any date. Press Enter to run a search, so typing costs nothing.
-- `Advanced Search` filters posts by author, mention, language, dates, likes, reposts & media.
+- `Advanced Search` filters posts by author, mention, language, likes, reposts & media. It also runs Twitter search by date.
 - `Search Users` finds accounts by name or username.
 - `Get User Profile` shows an account's counts, bio, links & contact details.
 - `Get User Posts` lists an account's latest posts, newest first.
@@ -76,8 +78,8 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 - `Get Post Replies` lists the replies to a post.
 - `Download Post Media` saves a post's photos & videos to your Downloads folder.
 - `Check Follow` shows whether 2 accounts follow each other.
-- `View Trends` lists what's trending in 16 places.
-- `Manage Monitors` creates, pauses & deletes account and keyword monitors.
+- `View Trends` lists Twitter trending topics & X (Twitter) trends in 16 places.
+- `Manage Monitors` creates, pauses & deletes Twitter monitor jobs for accounts & keywords.
 - `View Monitor Events` lists the latest posts & changes your monitors found.
 - `Monitor Events in Menu Bar` shows your monitors' new events. It checks every 10 minutes.
 
@@ -108,7 +110,7 @@ Set the letter as the command's alias in Raycast's settings to put it first.
 Set `Search Posts` as a fallback command to search what you typed.
 
 `Search Posts` & `Search Users` list your recent searches.
-Press ⌘ ⇧ S on a search to save it as a Quicklink.
+Press `⌘ ⇧ S` on a search to save it as a Quicklink.
 The Quicklink runs straight from root search.
 
 ## Raycast AI
@@ -119,6 +121,8 @@ They also save tweet media, check follows, read trends & manage monitors.
 Raycast asks you to confirm before a tool creates or deletes a monitor.
 
 ## Prices
+
+Xquik uses pay-as-you-go X (Twitter) API pricing with no monthly subscription needed.
 
 - Posts, profiles & replies cost 1 credit each.
 - A pay-as-you-go credit costs $0.00015.
@@ -135,15 +139,20 @@ You pay only for the rows you get.
 
 ## Questions
 
+### How do I search Twitter by date in Raycast?
+
+Open `Advanced Search` or pass `since:` and `until:` in `Search Posts`.
+You can search old tweets & public X (Twitter) posts from any year.
+
 ### Do I need an X (Twitter) developer account?
 
 No. Public reads need only an Xquik API key.
-Private reads & account actions need a connected X (Twitter) account.
+Posting, replying & private reads such as bookmarks need a connected X (Twitter) account.
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik runs its own REST API.
-The extension calls that API, not the official X (Twitter) API.
+No. Xquik runs an independent X (Twitter) API alternative.
+This Raycast extension calls Xquik's REST API, not the official X (Twitter) API.
 
 ## Support
 

@@ -1,4 +1,4 @@
-### Set Up Your Xquik API Key
+### Set up your Xquik API key
 
 1. Sign up at [xquik.com](https://xquik.com) with your email. You need no password.
 2. Add credits or choose a plan in your Xquik dashboard.
