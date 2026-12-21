@@ -167,6 +167,14 @@ Connect `https://xquik.com/mcp?codemode=false` when a client needs native MCP to
 - Reads return public data only.
 - A protected account's posts stay private.
 
+## Migrate from TwitterAPI.io
+
+TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
+Replace TwitterAPI.io Raycast scripts with `Search Posts`, `Advanced Search`, `Get User Profile`, `Get User Posts`, and `View Trends`.
+Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
+Empty calls, retries, failed requests, and filtered rows cost 0 credits.
+Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
+
 ## Questions
 
 ### How do I search Twitter by date in Raycast?
