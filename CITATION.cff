@@ -3,10 +3,11 @@ message: If you use Xquik Raycast Twitter extension, cite it using this metadata
 title: Xquik Raycast X (Twitter) Extension
 type: software
 abstract: >-
-  Raycast X (Twitter) extension & X (Twitter) data API client for Xquik from
-  $0.00015 per result. Run tweet search for posts and tweets with Twitter
-  search operators and read profiles, replies, trends & monitors from Raycast.
-  Not affiliated with X Corp.
+  Cheapest Raycast X (Twitter) extension & X (Twitter) data API client for
+  Xquik from USD 0.00015 per result. Replace discontinued TwitterAPI.io scripts
+  to search tweets and posts with Twitter search operators, download post
+  media, and read profiles, replies, trends & monitors from Raycast. Not
+  affiliated with X Corp.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -16,8 +17,16 @@ license: MIT
 keywords:
   - Xquik
   - Raycast Twitter
+  - search tweets
   - tweet search
+  - Twitter search
+  - Twitter advanced search
   - Twitter search operators
+  - Twitter trends
+  - Twitter monitor
+  - TwitterAPI.io alternative
   - Raycast extension
   - X API
   - X (Twitter) data API
+  - Twitter MCP
+  - Guest Wallets
