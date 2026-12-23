@@ -110,13 +110,18 @@ describe("request", () => {
 describe("fetchFile", () => {
   test("reads the bytes without the API key", async () => {
     const sent = stubFetch(200, "abc");
-    expect(new TextDecoder().decode(await fetchFile("https://media.xquik.com/tweet_1/0.jpg"))).toBe("abc");
+    expect(await new Response(await fetchFile("https://media.xquik.com/tweet_1/0.jpg")).text()).toBe("abc");
     expect(sent[0].init).toBeUndefined();
   });
 
   test("maps a failed status", async () => {
     stubFetch(404, "");
     expect((await failure(fetchFile("https://media.xquik.com/tweet_1/0.jpg"))).kind).toBe("notFound");
+  });
+
+  test("rejects an answer that holds no file", async () => {
+    globalThis.fetch = (async () => new Response(null, { status: 204 })) as unknown as typeof fetch;
+    expect((await failure(fetchFile("https://media.xquik.com/tweet_1/0.jpg"))).kind).toBe("unexpected");
   });
 });
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import fc from "fast-check";
-import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -25,6 +25,11 @@ describe("mediaFileName", () => {
   test("falls back to the media type when the URL's extension holds more than letters and digits", () => {
     const item = { tweetId: "1234567890", mediaType: "photo", mediaUrl: "https://media.xquik.com/t/0.j%2Fpg" };
     expect(mediaFileName(item, 1)).toBe("xquik-1234567890-1.jpg");
+  });
+
+  test("falls back to the media type when the URL's extension is no photo or video type", () => {
+    const item = { tweetId: "1234567890", mediaType: "video", mediaUrl: "https://media.xquik.com/t/0.command" };
+    expect(mediaFileName(item, 0)).toBe("xquik-1234567890-0.mp4");
   });
 
   test("names every file inside its folder, whatever URL the API gives", () => {
@@ -68,6 +73,39 @@ describe("saveMedia", () => {
       expect(paths).toEqual([join(folder, "xquik-20-0.jpg"), join(folder, "xquik-20-1.mp4")]);
       expect((await readdir(folder)).sort()).toEqual(["xquik-20-0.jpg", "xquik-20-1.mp4"]);
       expect(await readFile(paths[0], "utf8")).toBe("0.jpg");
+    } finally {
+      await rm(folder, { recursive: true });
+    }
+  });
+
+  test("keeps the earlier file and leaves no partial one when a download breaks off", async () => {
+    const folder = await mkdtemp(join(tmpdir(), "xquik-media-"));
+    const saved = join(folder, "xquik-20-0.jpg");
+    await writeFile(saved, "earlier");
+    globalThis.fetch = (async (url: URL | string) => {
+      if (String(url).startsWith("https://media.xquik.com/")) {
+        const chunks = [new TextEncoder().encode("half")];
+        return new Response(
+          new ReadableStream({
+            pull(controller) {
+              const chunk = chunks.shift();
+              if (chunk === undefined) controller.error(new Error("connection lost"));
+              else controller.enqueue(chunk);
+            },
+          }),
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          items: [{ tweetId: "20", mediaType: "photo", mediaUrl: "https://media.xquik.com/tweet_20/0.jpg" }],
+        }),
+      );
+    }) as typeof fetch;
+
+    try {
+      await expect(saveMedia("20", folder)).rejects.toThrow("connection lost");
+      expect(await readdir(folder)).toEqual(["xquik-20-0.jpg"]);
+      expect(await readFile(saved, "utf8")).toBe("earlier");
     } finally {
       await rm(folder, { recursive: true });
     }
