@@ -49,8 +49,9 @@ export async function request<T>(
   return parsed.data;
 }
 
-export async function fetchFile(url: string): Promise<Uint8Array> {
+export async function fetchFile(url: string): Promise<NonNullable<Response["body"]>> {
   const response = await send(url);
   if (!response.ok) throw new XquikError(kindForStatus(response.status));
-  return new Uint8Array(await response.arrayBuffer());
+  if (response.body === null) throw new XquikError("unexpected");
+  return response.body;
 }
