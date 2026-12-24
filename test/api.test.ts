@@ -3,6 +3,8 @@ import { z } from "zod";
 
 const { request, fetchFile } = await import("../src/lib/api");
 const { describeError, XquikError } = await import("../src/lib/errors");
+const { fetchFeedPage } = await import("../src/lib/feeds");
+const { fetchProfile } = await import("../src/lib/users");
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -45,6 +47,15 @@ describe("request", () => {
     const sent = stubFetch(200, { id: "1" });
     await request(idSchema, "/x/tweets/search", { query: { q: "a b", limit: 20, cursor: undefined, language: "" } });
     expect(sent[0].url).toBe("https://xquik.com/api/v1/x/tweets/search?q=a+b&limit=20");
+  });
+
+  test("checks the IDs in the path before it calls the API", async () => {
+    const sent = stubFetch(200, { id: "1" });
+    for (const id of ["", ".", ".."]) {
+      expect((await failure(fetchProfile(id))).kind).toBe("invalid");
+      expect((await failure(fetchFeedPage({ kind: "replies", post: id }))).kind).toBe("invalid");
+    }
+    expect(sent).toHaveLength(0);
   });
 
   test("sends a JSON body with the given method", async () => {
