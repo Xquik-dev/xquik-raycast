@@ -28,6 +28,7 @@ export async function request<T>(
   path: string,
   { query = {}, method = "GET", body }: RequestOptions = {},
 ): Promise<T> {
+  if (/\/\.{0,2}(?:\/|$)/.test(path)) throw new XquikError("invalid");
   const { apiKey } = getPreferenceValues<Preferences>();
   const url = new URL(`${API_URL}${path}`);
   for (const [name, value] of Object.entries(query)) {
