@@ -7,7 +7,7 @@ This Raycast extension calls the Xquik X (Twitter) data API.
 
 Use this Raycast X (Twitter) extension by Xquik to search tweets, profiles & trends.
 `Search Posts` takes X (Twitter) search operators and finds public tweets of any date.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.15 per 1,000), and Business plans drop the rate to USD 0.000119 per result.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop the rate to USD 0.00012 per result.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
 Connected X (Twitter) accounts serve only posting and write actions.
 
@@ -18,7 +18,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -128,15 +128,15 @@ Raycast asks you to confirm before a tool creates or deletes a monitor.
 Xquik is the cheapest X (Twitter) API and charges only for unique, delivered, filter-matching results.
 It uses pay-as-you-go credits with no monthly subscription needed and no free tier on xquik.com or marketplaces such as Apify Store and RapidAPI.
 
-- **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
-- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit, or USD 0.143 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
-- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit, or USD 0.129 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
-- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.000119 per credit, or USD 0.119 per 1,000 results, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
+- **Pay-as-you-go.** USD 0.00015 per credit. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
+- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit). Unused credits carry over and monitor slots are unlimited.
+- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit). Unused credits carry over and monitor slots are unlimited.
+- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.00012 per credit, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
 - **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
 - **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of media.
 - **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
-- **Active monitors.** 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and stored events and signed webhooks are included.
-- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, retried, or filtered searches.
+- **Active monitors.** 30 credits per active monitor-hour, with stored events and signed webhooks included. Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours. They check quieter accounts about every 10 seconds. Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
+- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, or filtered searches.
 
 Compare plans in the [billing guide](https://docs.xquik.com/guides/billing) or add credits on [billing](https://dashboard.xquik.com/en/billing).
 
@@ -201,7 +201,7 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Replace discontinued TwitterAPI.io Raycast scripts and shortcuts with Xquik's 14 Raycast commands and 15 Raycast AI tools.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty calls, retries, failed requests, duplicates, and filtered rows cost 0 credits.
+Empty calls, failed requests, duplicates, and filtered rows cost 0 credits.
 
 | Discontinued TwitterAPI.io route | Raycast command | Xquik REST route |
 | --- | --- | --- |
