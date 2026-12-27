@@ -135,7 +135,7 @@ It uses pay-as-you-go credits with no monthly subscription needed and no free ti
 - **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
 - **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of media.
 - **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
-- **Active monitors.** 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and stored events and signed webhooks are included.
+- **Active monitors.** 30 credits per active monitor-hour, with stored events and signed webhooks included. Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours. They check quieter accounts about every 10 seconds. Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
 - **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, or filtered searches.
 
 Compare plans in the [billing guide](https://docs.xquik.com/guides/billing) or add credits on [billing](https://dashboard.xquik.com/en/billing).
