@@ -226,7 +226,7 @@ You can search old tweets & public X (Twitter) posts from any year.
 ### How much does X (Twitter) search cost in Raycast?
 
 Xquik is the cheapest X (Twitter) data API and bills only for unique, delivered, filter-matching results.
-Pay-as-you-go top-ups start at USD 10 for 66,666 credits (USD 0.00015 per result), and monthly plans start at Starter USD 20 for 140,000 credits up to Business USD 199 for 1,670,000 credits (USD 0.00012 per result).
+Pay-as-you-go top-ups start at USD 10 for 66,666 credits (USD 0.00015 per result, or USD 0.15 per 1,000), and monthly plans start at Starter USD 20 for 140,000 credits up to Business USD 199 for 1,670,000 credits (USD 0.000119 per result).
 Empty, failed, duplicate, retried, or filtered searches cost 0 credits, and Xquik offers no free tier on xquik.com or marketplaces.
 
 ### Can I migrate from TwitterAPI.io?
