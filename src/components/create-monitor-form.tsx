@@ -57,7 +57,7 @@ export function CreateMonitorForm({ kind, target = "", onCreated }: CreateMonito
         </ActionPanel>
       }
     >
-      <Form.Description text="Each active monitor costs 30 credits an hour." />
+      <Form.Description text={`Each active ${kind} monitor costs ${kind === "keyword" ? 60 : 40} credits an hour.`} />
       <Form.TextField title={targetTitle} placeholder={targetPlaceholder} {...itemProps.target} />
       <Form.TextField title="Name" placeholder="Optional Label" {...itemProps.name} />
       <Form.TagPicker title="Events" {...itemProps.eventTypes}>

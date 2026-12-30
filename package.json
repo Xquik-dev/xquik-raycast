@@ -414,7 +414,7 @@
     {
       "name": "create-monitor",
       "title": "Create Monitor",
-      "description": "Create an Xquik account or keyword monitor, at 30 credits an hour."
+      "description": "Create an Xquik account monitor at 40 credits an hour or a keyword monitor at 60 credits an hour."
     },
     {
       "name": "delete-monitor",
