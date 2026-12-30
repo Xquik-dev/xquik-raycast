@@ -8,8 +8,8 @@ This Raycast extension calls the Xquik X (Twitter) data API.
 Use this Raycast X (Twitter) extension by Xquik to search tweets, profiles & trends.
 `Search Posts` takes X (Twitter) search operators and finds public tweets of any date.
 Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop the rate to USD 0.00012 per result.
-Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
-Connected X (Twitter) accounts serve only posting and write actions.
+Public reads need no X developer account and no connected X account.
+Posting and other writes need a connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -201,7 +201,7 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Replace discontinued TwitterAPI.io Raycast scripts and shortcuts with Xquik's 14 Raycast commands and 15 Raycast AI tools.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty calls, failed requests, duplicates, and filtered rows cost 0 credits.
+Empty, failed, duplicate, or filtered reads cost 0 credits.
 
 | Discontinued TwitterAPI.io route | Raycast command | Xquik REST route |
 | --- | --- | --- |
@@ -226,7 +226,7 @@ You can search old tweets & public X (Twitter) posts from any year.
 ### How much does X (Twitter) search cost in Raycast?
 
 Xquik is the cheapest X (Twitter) data API and bills only for unique, delivered, filter-matching results.
-Pay-as-you-go top-ups start at USD 10 for 66,666 credits (USD 0.00015 per result, or USD 0.15 per 1,000), and monthly plans start at Starter USD 20 for 140,000 credits up to Business USD 199 for 1,670,000 credits (USD 0.000119 per result).
+Pay-as-you-go top-ups start at USD 10 for 66,666 credits (USD 0.00015 per result, or USD 0.15 per 1,000), and monthly plans start at Starter USD 20 for 140,000 credits up to Business USD 199 for 1,670,000 credits (USD 0.00012 per result).
 Empty, failed, duplicate, retried, or filtered searches cost 0 credits, and Xquik offers no free tier on xquik.com or marketplaces.
 
 ### Can I migrate from TwitterAPI.io?
@@ -236,8 +236,8 @@ Use `Search Posts`, `Advanced Search`, `Get User Profile`, `Get User Posts`, `Ge
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads and search run on Xquik's own infrastructure with 1 Xquik API key.
-Connected X (Twitter) accounts handle only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, or DMs.
+No. Public reads need only an Xquik API key.
+Posting and other writes need a connected X account.
 
 ### Is this the official X (Twitter) API?
 
@@ -257,7 +257,7 @@ Email support@xquik.com or read the docs at [docs.xquik.com](https://docs.xquik.
 - X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - The [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs).
 - X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
-- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp) & [VS Code](https://github.com/Xquik-dev/xquik-vscode).
+- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/x-twitter-mcp) & [VS Code](https://github.com/Xquik-dev/xquik-vscode).
 - [Xquik X (Twitter) API & scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
 - [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
