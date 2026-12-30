@@ -70,10 +70,15 @@ describe("read tools", () => {
 
 describe("create-monitor", () => {
   test("the confirmation states the target and the price", async () => {
-    const shown = await confirmCreate({ kind: "account", target: "NASA" });
-    expect(shown?.info).toEqual([
+    const account = await confirmCreate({ kind: "account", target: "NASA" });
+    expect(account?.info).toEqual([
       { name: "Target", value: "NASA" },
-      { name: "Cost", value: "30 credits an hour" },
+      { name: "Cost", value: "40 credits an hour" },
+    ]);
+    const keyword = await confirmCreate({ kind: "keyword", target: "artemis launch" });
+    expect(keyword?.info).toEqual([
+      { name: "Target", value: "artemis launch" },
+      { name: "Cost", value: "60 credits an hour" },
     ]);
   });
 
