@@ -194,7 +194,7 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
 
 - Reads return public data only.
 - A protected account's posts stay private.
-- Standard Xquik rate limits allow 500 reads per second, 6,000 Xquik changes per minute, and 120 connected X actions per minute. See [X (Twitter) API rate limits](https://docs.xquik.com/guides/rate-limits).
+- Standard Xquik rate limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions. See [X (Twitter) API rate limits](https://docs.xquik.com/guides/rate-limits).
 
 ## Migrate from TwitterAPI.io
 
