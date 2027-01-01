@@ -134,7 +134,7 @@ It uses pay-as-you-go credits with no monthly subscription needed and no free ti
 - **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.00012 per credit, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
 - **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
 - **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of media.
-- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
+- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow. A write can require up to 2 fresh X sign-ins at 10 credits each. Xquik refunds a failed sign-in, while a completed sign-in stays charged in `billing.signInCredits` even if X refuses the write.
 - **Active monitors.** 40 credits per active monitor-hour for account and post monitors, and 60 credits per active monitor-hour for keyword monitors, with stored events and signed webhooks included. Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours. They check quieter accounts about every 10 seconds. Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
 - **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, or filtered searches.
 
