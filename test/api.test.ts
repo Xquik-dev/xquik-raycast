@@ -58,12 +58,101 @@ describe("request", () => {
     expect(sent).toHaveLength(0);
   });
 
-  test("sends a JSON body with the given method", async () => {
+  test("sends a JSON body with the given method and an Idempotency-Key", async () => {
     const sent = stubFetch(200, { id: "1" });
     await request(idSchema, "/monitors/42", { method: "PATCH", body: { isActive: false } });
     expect(sent[0].init?.method).toBe("PATCH");
     expect(sent[0].init?.body).toBe('{"isActive":false}');
-    expect((sent[0].init?.headers as Record<string, string>)["content-type"]).toBe("application/json");
+    const headers = sent[0].init?.headers as Record<string, string>;
+    expect(headers["content-type"]).toBe("application/json");
+    expect(headers["Idempotency-Key"]).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+    );
+  });
+
+  test("omits Idempotency-Key on GET and generates distinct UUID v4 keys per write", async () => {
+    const sent = stubFetch(200, { id: "1" });
+    await request(idSchema, "/x/users/NASA");
+    await request(idSchema, "/monitors", { method: "POST", body: { username: "NASA" } });
+    await request(idSchema, "/monitors/42", { method: "DELETE" });
+    const getHeaders = sent[0].init?.headers as Record<string, string>;
+    const firstKey = (sent[1].init?.headers as Record<string, string>)["Idempotency-Key"];
+    const secondKey = (sent[2].init?.headers as Record<string, string>)["Idempotency-Key"];
+    expect(getHeaders["Idempotency-Key"]).toBeUndefined();
+    expect(firstKey).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(secondKey).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(firstKey).not.toBe(secondKey);
+  });
+
+  test("preserves an explicit caller Idempotency-Key", async () => {
+    const sent = stubFetch(200, { id: "1" });
+    await request(idSchema, "/monitors", {
+      method: "POST",
+      body: { username: "NASA" },
+      idempotencyKey: "caller-key-1",
+    });
+    expect((sent[0].init?.headers as Record<string, string>)["Idempotency-Key"]).toBe("caller-key-1");
+  });
+
+  test("reuses one Idempotency-Key across transient failures so a write runs once", async () => {
+    const seenKeys: string[] = [];
+    const committed = new Map<string, { id: string }>();
+    let attempt = 0;
+    globalThis.fetch = (async (_url: URL | string, init?: RequestInit) => {
+      attempt += 1;
+      const key = (init?.headers as Record<string, string>)["Idempotency-Key"];
+      seenKeys.push(key);
+      if (attempt === 1) throw new TypeError("connection reset");
+      if (attempt === 2) {
+        committed.set(key, { id: `m_${committed.size + 1}` });
+        return new Response(JSON.stringify({ message: "try again" }), {
+          status: 503,
+          headers: { "retry-after": "0" },
+        });
+      }
+      const existing = committed.get(key) ?? { id: `m_${committed.size + 1}` };
+      committed.set(key, existing);
+      return new Response(JSON.stringify(existing), { status: 200 });
+    }) as typeof fetch;
+
+    const result = await request(idSchema, "/monitors", { method: "POST", body: { username: "NASA" } });
+    expect(result).toEqual({ id: "m_1" });
+    expect(seenKeys).toHaveLength(3);
+    expect(new Set(seenKeys).size).toBe(1);
+    expect(committed.size).toBe(1);
+  });
+
+  test("stops immediately when x-should-retry is false", async () => {
+    let attempts = 0;
+    globalThis.fetch = (async () => {
+      attempts += 1;
+      return new Response(JSON.stringify({ error: "idempotency_conflict", message: "Key conflict." }), {
+        status: 409,
+        headers: { "x-should-retry": "false" },
+      });
+    }) as typeof fetch;
+
+    const error = await failure(request(idSchema, "/monitors", { method: "POST", body: { username: "NASA" } }));
+    expect(error.kind).toBe("upstream");
+    expect(attempts).toBe(1);
+  });
+
+  test("retries when x-should-retry is true with retry-after-ms", async () => {
+    const keys: string[] = [];
+    globalThis.fetch = (async (_url: URL | string, init?: RequestInit) => {
+      keys.push((init?.headers as Record<string, string>)["Idempotency-Key"]);
+      if (keys.length === 1) {
+        return new Response(JSON.stringify({ error: "idempotency_in_progress", message: "Still running." }), {
+          status: 409,
+          headers: { "x-should-retry": "true", "retry-after-ms": "0" },
+        });
+      }
+      return new Response(JSON.stringify({ id: "1" }), { status: 200 });
+    }) as typeof fetch;
+
+    expect(await request(idSchema, "/monitors", { method: "POST", body: { username: "NASA" } })).toEqual({ id: "1" });
+    expect(keys).toHaveLength(2);
+    expect(keys[0]).toBe(keys[1]);
   });
 
   const statuses = [
